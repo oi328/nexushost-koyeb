@@ -23,8 +23,9 @@ process.on('unhandledRejection', (reason, promise) => {
 
 const isVercel = Boolean(process.env.VERCEL);
 const isKoyeb = Boolean(process.env.KOYEB_APP_ID || process.env.KOYEB_PUBLIC_DOMAIN || process.env.KOYEB_SERVICE_NAME);
-const isCloudPanel = isVercel || isKoyeb;
-const vercelUrl = (process.env.KOYEB_PUBLIC_DOMAIN || process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL || '').trim().toLowerCase();
+const isRender = Boolean(process.env.RENDER || process.env.RENDER_EXTERNAL_HOSTNAME);
+const isCloudPanel = isVercel || isKoyeb || isRender;
+const vercelUrl = (process.env.RENDER_EXTERNAL_HOSTNAME || process.env.KOYEB_PUBLIC_DOMAIN || process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL || '').trim().toLowerCase();
 const runtimeDir = isVercel ? '/tmp/nexushost' : __dirname;
 if (isVercel) {
     try { fs.mkdirSync(runtimeDir, { recursive: true }); } catch {}
@@ -322,7 +323,7 @@ app.all('/api/bridge-register', (req, res) => {
 });
 
 app.get('/api/bridge-status', (req, res) => {
-    res.json({ isVercel, isKoyeb, bridgeUrl: activeDockerBridgeUrl || null });
+    res.json({ isVercel, isKoyeb, isRender, bridgeUrl: activeDockerBridgeUrl || null });
 });
 
 app.use('/api', (req, res, next) => {
@@ -3521,7 +3522,7 @@ function startVercelDockerBridgeTunnel() {
 }
 
 if (require.main === module && !isVercel) {
-    if (!isKoyeb) {
+    if (!isKoyeb && !isRender) {
         migrateStoredResources();
         migrateMinecraftSubdomains();
         syncVercelSubdomainsToWindowsHosts();
@@ -3599,7 +3600,7 @@ if (require.main === module && !isVercel) {
     });
     mainServer.on('upgrade', handleWsUpgrade);
 
-    if (!isKoyeb && Number(WEB_APP_PORT) !== Number(PORT)) {
+    if (!isKoyeb && !isRender && Number(WEB_APP_PORT) !== Number(PORT)) {
         const webAppServer = app.listen(WEB_APP_PORT, listenHost, () => {
             console.log(`[Web App Proxy] Listening on port ${WEB_APP_PORT} (Dual-Stack: [${listenHost}]:${WEB_APP_PORT})`);
         });
