@@ -1,0 +1,28 @@
+{
+  "version": 2,
+  "name": "nexushost",
+  "alias": [
+    "nexushost-app.vercel.app",
+    "nexushost-cloud.vercel.app",
+    "mini-codespaces.vercel.app"
+  ],
+  "builds": [
+    {
+      "src": "server.js",
+      "use": "@vercel/node",
+      "config": {
+        "includeFiles": [
+          "public/**",
+          "codespaces.json",
+          "minecraft-servers.json"
+        ]
+      }
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "/server.js"
+    }
+  ]
+}

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusHost | Minecraft</title>
+    <link rel="stylesheet" href="styles.css?v=4">
+    <link rel="stylesheet" href="minecraft.css?v=4">
+    <style>
+        .mc-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;padding:8px;background:rgba(15,23,42,.82);border:1px solid var(--glass-border);border-radius:14px}
+        .mc-tab{border:0;background:transparent;color:var(--text-muted);padding:11px 16px;border-radius:9px;cursor:pointer;font-weight:600}
+        .mc-tab.active{background:linear-gradient(90deg,var(--primary-color),var(--secondary-color));color:#fff}
+        .mc-tab-panel{display:none}.mc-tab-panel.active{display:block}
+        .mc-sidebar h2{font-size:1.35rem}.easy-hint{color:var(--text-muted);line-height:1.7;margin-top:18px}
+        .quick-overview{min-height:220px}.quick-overview .panel-heading span{color:#34d399;font-weight:700}
+        .overview-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.overview-grid>div{padding:16px;border-radius:12px;background:rgba(2,6,23,.55);border:1px solid var(--glass-border)}.overview-grid span{display:block;color:var(--text-muted);font-size:.8rem;margin-bottom:8px}.overview-grid strong{display:block;direction:ltr;text-align:right;overflow-wrap:anywhere}
+        .file-browser{display:flex;flex-direction:column;gap:3px;margin:12px 0;background:#172231;border-radius:8px;overflow:hidden}.file-row{min-height:44px;display:flex;align-items:center;gap:10px;padding:8px 12px;background:#2c3a48;border-bottom:2px solid #0d151e;color:#f8fafc}.file-row:hover{background:#354859}.folder-row{background:#263646}.file-icon{width:22px;text-align:center}.file-name{flex:1;direction:ltr;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.92rem}.file-kind{color:#a9b8c7;font-size:.75rem;min-width:28px}.file-actions{display:flex;gap:5px;flex-shrink:0}.file-btn{border:0;border-radius:5px;padding:5px 10px;cursor:pointer;font-size:.78rem;font-weight:600;transition:background .15s}.file-open-btn{background:#2389d5;color:#fff}.file-open-btn:hover{background:#46a9f0}.file-enter-btn{background:#1d6f42;color:#fff}.file-enter-btn:hover{background:#27a35a}.file-rename-btn{background:rgba(99,102,241,.25);color:#a5b4fc;border:1px solid rgba(99,102,241,.35)}.file-rename-btn:hover{background:rgba(99,102,241,.45)}.file-download-btn{background:rgba(52,211,153,.18);color:#34d399;border:1px solid rgba(52,211,153,.3)}.file-download-btn:hover{background:rgba(52,211,153,.35)}.file-delete-btn{background:rgba(239,68,68,.18);color:#ef4444;border:1px solid rgba(239,68,68,.3)}.file-delete-btn:hover{background:rgba(239,68,68,.35)}.file-empty{padding:24px;text-align:center;color:#9aaaba}#page-file-select{display:none}
+
+        @media(max-width:700px){.overview-grid{grid-template-columns:1fr}.mc-tab{flex:1 1 30%}}
+    </style>
+</head>
+<body>
+    <main id="minecraft-app" class="minecraft-page hidden">
+        <header class="minecraft-header">
+            <div>
+                <a href="/" class="back-link">العودة إلى NexusHost</a>
+                <h1>Minecraft Control Center</h1>
+                <p id="minecraft-user"></p>
+            </div>
+            <button id="minecraft-logout" class="logout-btn" type="button">تسجيل الخروج</button>
+        </header>
+
+        <section class="mc-layout">
+            <aside class="mc-sidebar">
+                <h2>خوادمي</h2>
+                <select id="page-server-select"></select>
+                <div id="page-server-address" class="server-address">لا يوجد سيرفر محدد</div>
+                <button id="page-copy-address" class="btn-ghost" type="button">نسخ عنوان السيرفر</button>
+                <div class="mc-actions-row">
+                    <button id="page-start" class="btn-primary" type="button">تشغيل</button>
+                    <button id="page-stop" class="btn-secondary" type="button">إيقاف</button>
+                    <button id="page-delete" class="delete-btn" type="button">حذف السيرفر</button>
+                </div>
+                <div class="bot-panel">
+                    <h3>Bot داخل السيرفر</h3>
+                    <input id="page-bot-name" value="NexusBot" maxlength="16" placeholder="اسم البوت" style="margin-bottom:8px;">
+                    <div class="bot-btns-row">
+                        <button id="page-bot-connect" class="btn-primary" type="button">دخول البوت</button>
+                        <button id="page-bot-disconnect" class="btn-secondary" type="button">خروج البوت</button>
+                    </div>
+                    <p id="page-bot-status" style="margin:8px 0;">البوت غير متصل</p>
+                    <div class="bot-chat-row">
+                        <input id="page-bot-chat" placeholder="رسالة يرسلها البوت داخل اللعبة">
+                        <button id="page-bot-chat-send" class="btn-secondary" type="button">إرسال</button>
+                    </div>
+                </div>
+                <button id="page-refresh" class="btn-ghost" type="button">تحديث الحالة</button>
+                <p id="page-status" class="status-msg"></p>
+            </aside>
+
+            <section class="mc-main-panel">
+                <nav class="mc-tabs" aria-label="أقسام السيرفر">
+                    <button class="mc-tab active" data-tab="overview" type="button">نظرة عامة</button>
+                    <button class="mc-tab" data-tab="worlds" type="button">العوالم والكومبات</button>
+                    <button class="mc-tab" data-tab="console" type="button">Console</button>
+                    <button class="mc-tab" data-tab="files" type="button">الملفات</button>
+                    <button class="mc-tab" data-tab="plugins" type="button">البلوجينات</button>
+                    <button class="mc-tab" data-tab="create" type="button">سيرفر جديد</button>
+                </nav>
+
+                <div class="mc-tab-panel active" data-panel="overview">
+                    <div class="mc-panel quick-overview">
+                        <div class="panel-heading"><h2>لوحة السيرفر</h2><span id="page-overview-status">غير محدد</span></div>
+                        <div class="overview-grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));">
+                            <div>
+                                <span>ساب دومين السيرفر (IPv6 / AAAA)</span>
+                                <strong id="page-overview-address" style="direction:ltr;text-align:left;color:#38bdf8">-</strong>
+                                <button id="page-copy-subdomain" class="btn-ghost" style="font-size:0.75rem;padding:5px 10px;margin-top:6px;width:100%" type="button">📋 نسخ الساب دومين</button>
+                            </div>
+                            <div>
+                                <span>الآيبي المباشر (Direct Host - IPv6)</span>
+                                <strong id="page-overview-direct-ip" style="direction:ltr;text-align:left;color:#34d399">-</strong>
+                                <button id="page-copy-direct-ip" class="btn-ghost" style="font-size:0.75rem;padding:5px 10px;margin-top:6px;width:100%" type="button">🌐 نسخ الآيبي المباشر</button>
+                            </div>
+                            <div><span>الإصدار</span><strong id="page-overview-version">-</strong></div>
+                            <div><span>الموارد</span><strong id="page-overview-resources">-</strong></div>
+                        </div>
+
+                        <p class="easy-hint">💡 ساب دومين ماينكرافت مصمم ليعمل عبر <strong>IPv6 (سجل AAAA)</strong> للاتصال المباشر باللعبة، بينما جميع ساب دومينات ومواقع الويب تعمل بنظام <strong>IPv4 (سجل A)</strong>.</p>
+                    </div>
+                </div>
+
+                <div class="mc-tab-panel" data-panel="worlds">
+                <div class="mc-panel">
+                    <div class="panel-heading">
+                        <h2>إدارة العوالم ونظام القتال (Per-World Combat)</h2>
+                        <span>إنشاء عوالم مخصصة والتحكم بنظام الكومبات (1.8.8 أو 1.21.11 أو 26.2) لكل عالم بشكل مستقل</span>
+                    </div>
+
+                    <!-- Create World Section -->
+                    <div class="world-creator-card">
+                        <div class="world-card-title">
+                            <h3>✨ إنشاء عالم جديد وتخصيص الكومبات</h3>
+                            <span class="world-card-hint">يدعم Multiverse وتخصيص الكومبات الفوري</span>
+                        </div>
+                        <div class="mc-form-grid" style="grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));">
+                            <div>
+                                <label style="display:block;margin-bottom:6px;font-size:0.85rem;color:var(--text-muted)">اسم العالم (بالإنجليزية)</label>
+                                <input id="page-world-name" placeholder="مثال: pvp_1_8 أو arena أو survival" maxlength="24">
+                            </div>
+                            <div>
+                                <label style="display:block;margin-bottom:6px;font-size:0.85rem;color:var(--text-muted)">نوع البيئة / التضاريس</label>
+                                <select id="page-world-env">
+                                    <option value="NORMAL" selected>عادي (Overworld - طبيعي)</option>
+                                    <option value="FLAT">أرض مسطحة (Flat - مثالي للـ PvP والبناء)</option>
+                                    <option value="NETHER">عالم النذر (Nether)</option>
+                                    <option value="THE_END">عالم الإند (The End)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label style="display:block;margin-bottom:6px;font-size:0.85rem;color:var(--text-muted)">نظام الكومبات لهذا العالم</label>
+                                <select id="page-world-combat">
+                                    <option value="1.8.8" selected>⚔️ كومبات 1.8.8 (Spam Click - بدون تأخير للضربة)</option>
+                                    <option value="1.21.11">🛡️ كومبات 1.21.11 (Cooldown - الكومبات الحديث مع Mace والدرع)</option>
+                                    <option value="26.2">⚡ كومبات 26.2 (Chaos Cubed - موازنات 26.2 الأحدث)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div id="page-world-combat-desc" class="combat-info-banner">
+                            <strong>⚔️ كومبات 1.8.8:</strong> إلغاء مؤقت الضربة (No Cooldown)، ضرب سريع متتالي، إلغاء ضرر الـ Sweep الجماعي، والصد بالسيف الكلاسيكي.
+                        </div>
+
+                        <div class="mc-actions-row" style="margin-top:14px;">
+                            <button id="page-create-world-btn" class="btn-primary" type="button">🚀 إنشاء العالم وتطبيق الكومبات</button>
+                        </div>
+                    </div>
+
+                    <!-- Existing Worlds Section -->
+                    <div class="panel-heading" style="margin-top:28px;border-top:1px solid var(--glass-border);padding-top:20px;">
+                        <div>
+                            <h2>العوالم الحالية ونظام قتالها</h2>
+                            <span>يمكنك تغيير نظام الكومبات لأي عالم بنقرة واحدة وتطبيقه فوراً دون إعادة تشغيل السيرفر</span>
+                        </div>
+                        <button id="page-refresh-worlds-btn" class="btn-secondary" type="button" style="padding:6px 14px;font-size:0.85rem;">🔄 تحديث العوالم</button>
+                    </div>
+
+                    <div id="page-worlds-list" class="worlds-grid">
+                        <div style="text-align:center;color:var(--text-muted);padding:24px;">جاري تحميل العوالم...</div>
+                    </div>
+                </div>
+                </div>
+
+                <div class="mc-tab-panel" data-panel="create">
+                <div class="mc-panel create-panel">
+                    <div class="panel-heading"><h2>إنشاء سيرفر جديد مستقر</h2><span>Paper / Purpur (Java 8 / 17 / 21 / 25 + Aikar Flags)</span></div>
+                    <div class="mc-form-grid">
+                        <input id="page-server-name" placeholder="اسم السيرفر" maxlength="30">
+                        <div class="subdomain-input-box">
+                            <input id="page-server-subdomain" placeholder="Subdomain (مثال: survival أو pvp)" maxlength="24">
+                            <span id="page-subdomain-domain-suffix" class="domain-suffix">.localhost</span>
+                        </div>
+                        <input id="page-server-port" type="number" placeholder="المنفذ / Port (افتراضي: 25565 أو أي بورت، اتركه فارغاً للتلقائي)" min="1" max="65535">
+                        <select id="page-version">
+                            <option value="26.2" selected>26.2 (الأحدث والأكثر استقرارًا - Chaos Cubed)</option>
+                            <option value="26.1">26.1</option>
+                            <option value="1.26.2">1.26.2 (26.2)</option>
+                            <option value="1.21.5">1.21.5</option>
+                            <option value="1.21.4">1.21.4 (LTS مستقر)</option>
+                            <option value="1.21.3">1.21.3</option>
+                            <option value="1.21.2">1.21.2</option>
+                            <option value="1.21.1">1.21.1</option>
+                            <option value="1.21">1.21</option>
+                            <option value="1.20.6">1.20.6</option>
+                            <option value="1.20.4">1.20.4</option>
+                            <option value="1.20.2">1.20.2</option>
+                            <option value="1.20.1">1.20.1</option>
+                            <option value="1.20">1.20</option>
+                            <option value="1.19.4">1.19.4</option>
+                            <option value="1.19.2">1.19.2</option>
+                            <option value="1.19">1.19</option>
+                            <option value="1.18.2">1.18.2</option>
+                            <option value="1.18.1">1.18.1</option>
+                            <option value="1.17.1">1.17.1</option>
+                            <option value="1.16.5">1.16.5 (مستقر جداً للمودات والبلوجينات)</option>
+                            <option value="1.16.4">1.16.4</option>
+                            <option value="1.15.2">1.15.2</option>
+                            <option value="1.14.4">1.14.4</option>
+                            <option value="1.13.2">1.13.2</option>
+                            <option value="1.12.2">1.12.2 (الأشهر لمودات Forge)</option>
+                            <option value="1.11.2">1.11.2</option>
+                            <option value="1.10.2">1.10.2</option>
+                            <option value="1.9.4">1.9.4</option>
+                            <option value="1.8.9">1.8.9</option>
+                            <option value="1.8.8">1.8.8 (الأشهر لـ PvP و Bedwars)</option>
+                        </select>
+                        <select id="page-software"><option value="paper">Paper (موصى به للاستقرار)</option><option value="purpur">Purpur</option></select>
+                        <select id="page-ram"><option value="1g">1 GB RAM</option><option value="2g">2 GB RAM</option><option value="4g" selected>4 GB RAM (مستقر)</option><option value="6g">6 GB RAM</option><option value="8g">8 GB RAM</option><option value="12g">12 GB RAM</option><option value="16g">16 GB RAM</option><option value="20g">20 GB RAM</option><option value="24g">24 GB RAM</option><option value="30g">30 GB RAM</option><option value="32g">32 GB RAM</option><option value="40g">40 GB RAM</option><option value="50g">50 GB RAM</option></select>
+                        <select id="page-cpu"><option value="1">1 Core</option><option value="2" selected>2 Cores</option><option value="3">3 Cores</option><option value="4">4 Cores</option><option value="5">5 Cores</option><option value="6">6 Cores</option><option value="7">7 Cores</option><option value="8">8 Cores</option><option value="9">9 Cores</option></select>
+                    </div>
+                    <p class="easy-hint" style="margin-top:0;margin-bottom:12px;font-size:0.85rem">💡 كل سيرفر يحصل على <strong>Subdomain فريد</strong> وإعدادات ذاكرة محمية ضد الانهيار (Crash-Protection).</p>
+                    <button id="page-create" class="btn-primary" type="button">إنشاء السيرفر</button>
+                </div>
+                </div>
+
+                <div class="mc-tab-panel" data-panel="files">
+                <div class="mc-panel">
+                    <div class="panel-heading"><h2>مدير الملفات والكونفيج</h2><span>إعدادات كل البلوجينات</span></div>
+                    <div class="plugin-search-row"><input id="page-file-filter" placeholder="فلترة باسم البلوجين أو config"><button id="page-refresh-files" class="btn-secondary" type="button">تحديث الملفات</button></div>
+                    <div id="page-file-browser" class="file-browser"></div>
+                    <select id="page-file-select"></select>
+                    <textarea id="page-file-content" placeholder="اختر ملفًا لتحريره"></textarea>
+                    <div class="mc-actions-row"><button id="page-load-file" class="btn-secondary" type="button">تحميل</button><button id="page-save-file" class="btn-primary" type="button">حفظ الملف</button></div>
+                    <div class="panel-heading file-search-heading"><h3>بحث داخل المحتوى</h3><span>ملفات السيرفر والبلوجينات</span></div>
+                    <div class="plugin-search-row"><input id="page-content-search" placeholder="ابحث داخل الملفات مثل database أو port"><button id="page-content-search-btn" class="btn-primary" type="button">بحث</button></div>
+                    <div id="page-content-results" class="content-search-results"></div>
+                </div>
+                </div>
+
+                <div class="mc-tab-panel" data-panel="plugins">
+                <div class="mc-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>مكتبة بلوجينات اتيرنوس</h2>
+                            <span>بحث وتثبيت تلقائي من مستودع بلوجينات أترنوس الرسمي (Aternos / SpigotMC)</span>
+                        </div>
+                        <div class="plugin-source-select-wrap">
+                            <span class="aternos-badge">🌐 مستودع اتيرنوس (Aternos)</span>
+                            <input type="hidden" id="page-plugin-source" value="aternos">
+                        </div>
+                    </div>
+
+                    <div class="plugin-quick-tags" id="page-plugin-quick-tags">
+                        <span class="quick-tags-label">الأكثر تحميلاً في اتيرنوس:</span>
+                        <button type="button" class="quick-tag-btn" data-query="EssentialsX">EssentialsX</button>
+                        <button type="button" class="quick-tag-btn" data-query="LuckPerms">LuckPerms</button>
+                        <button type="button" class="quick-tag-btn" data-query="Vault">Vault</button>
+                        <button type="button" class="quick-tag-btn" data-query="WorldEdit">WorldEdit</button>
+                        <button type="button" class="quick-tag-btn" data-query="ClearLag">ClearLag</button>
+                        <button type="button" class="quick-tag-btn" data-query="ViaVersion">ViaVersion</button>
+                        <button type="button" class="quick-tag-btn" data-query="SkinsRestorer">SkinsRestorer</button>
+                        <button type="button" class="quick-tag-btn" data-query="Multiverse-Core">Multiverse-Core</button>
+                        <button type="button" class="quick-tag-btn" data-query="OldCombatMechanics">OldCombatMechanics</button>
+                    </div>
+
+                    <div class="plugin-search-row">
+                        <input id="page-plugin-search" placeholder="ابحث في مستودع اتيرنوس عن أي بلوجين (مثل: LuckPerms, EssentialsX, Vault)...">
+                        <button id="page-plugin-search-btn" class="btn-primary" type="button">🔍 بحث</button>
+                    </div>
+                    <div id="page-plugin-results" class="plugin-results"></div>
+
+                    <div class="plugin-manual-box">
+                        <span class="manual-box-label">تثبيت عبر رابط خارجي مخصص:</span>
+                        <div class="plugin-search-row"><input id="page-plugin-url" placeholder="أو ضع رابط ملف JAR مباشر لتحميله داخل /plugins"><button id="page-plugin-install" class="btn-secondary" type="button">تثبيت الرابط</button></div>
+                    </div>
+                </div>
+                </div>
+
+                <div class="mc-tab-panel" data-panel="console">
+                <div class="mc-panel"><div class="panel-heading"><h2>Console</h2><span>سجل وأوامر السيرفر</span></div><textarea id="page-logs" class="console" readonly></textarea><div class="plugin-search-row"><input id="page-console-command" placeholder="مثال: say Hello أو list"><button id="page-console-send" class="btn-primary" type="button">تنفيذ الأمر</button></div></div>
+                </div>
+            </section>
+        </section>
+    </main>
+    <section id="minecraft-login" class="glass-card login-required"><h1 class="logo-title">Nexus<span>Host</span></h1><p>سجل الدخول من الصفحة الرئيسية أولًا.</p><a class="btn-primary" href="/">العودة لتسجيل الدخول</a></section>
+    <script src="minecraft.js?v=4"></script>
+</body>
+</html>

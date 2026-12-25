@@ -1,0 +1,73 @@
+.minecraft-page{display:block;max-width:1200px;margin:auto;padding:28px 20px}.minecraft-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px}.minecraft-header h1{margin:10px 0 4px;font-size:2rem}.minecraft-header p{color:var(--text-muted)}.back-link{color:#a5b4fc;text-decoration:none}.mc-layout{display:grid;grid-template-columns:280px 1fr;gap:18px;direction:ltr}.mc-sidebar,.mc-panel{direction:rtl;background:rgba(15,23,42,.82);border:1px solid var(--glass-border);border-radius:16px;padding:20px}.mc-sidebar{height:max-content;position:sticky;top:20px}.mc-sidebar h2{margin-bottom:16px}.mc-sidebar select,.mc-panel select,.mc-panel input{width:100%;padding:12px;border-radius:10px;background:#0f172a;border:1px solid var(--glass-border);color:#fff}.server-address{margin:14px 0;padding:12px;border-radius:10px;background:rgba(52,211,153,.1);color:#34d399;direction:ltr;text-align:center;font-family:monospace}.mc-main-panel{display:flex;flex-direction:column;gap:18px;direction:rtl}.panel-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.panel-heading h2{font-size:1.2rem}.panel-heading span{color:var(--text-muted);font-size:.82rem}.mc-form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}.mc-panel textarea{width:100%;min-height:220px;margin-top:12px;resize:vertical;background:#020617;color:#e2e8f0;border:1px solid var(--glass-border);border-radius:10px;padding:14px;font-family:Consolas,monospace;direction:ltr;text-align:left}.plugin-search-row{display:flex;gap:10px;margin-bottom:12px}.plugin-search-row button{width:auto;min-width:100px}.plugin-results{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}.plugin-result{display:flex;justify-content:space-between;align-items:center;padding:12px;border:1px solid var(--glass-border);border-radius:10px;background:rgba(2,6,23,.5)}.plugin-result small{display:block;color:var(--text-muted);margin-top:4px}.plugin-result button{border:1px solid var(--glass-border);background:transparent;color:#a5b4fc;border-radius:8px;padding:7px 12px;cursor:pointer}.console{min-height:180px!important}.login-required{margin:12vh auto;max-width:430px;text-align:center}.login-required p{color:var(--text-muted);margin:16px 0}@media(max-width:800px){.mc-layout{grid-template-columns:1fr}.mc-sidebar{position:static}.mc-form-grid{grid-template-columns:1fr}.minecraft-header{flex-direction:column;gap:14px}.plugin-search-row{flex-direction:column}.plugin-search-row button{width:100%}}.minecraft-page-link{margin:0 0 20px}.minecraft-section>.minecraft-page-link{display:flex}
+.subdomain-input-box{position:relative;display:flex;align-items:center;background:#0f172a;border:1px solid var(--glass-border);border-radius:10px;padding:0 12px}.subdomain-input-box input{border:none!important;background:transparent!important;padding:12px 0!important;flex:1;direction:ltr;text-align:left}.subdomain-input-box .domain-suffix{color:#38bdf8;font-size:.85rem;font-weight:600;direction:ltr;user-select:none;margin-right:8px}
+
+/* Worlds and Per-World Combat Styling */
+.world-creator-card{background:rgba(2,6,23,.6);border:1px solid var(--glass-border);border-radius:12px;padding:18px;margin-bottom:20px}
+.world-card-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.world-card-title h3{font-size:1.1rem;color:#f8fafc}
+.world-card-hint{font-size:.8rem;color:#a5b4fc}
+.combat-info-banner{background:rgba(99,102,241,.12);border:1px solid rgba(99,102,241,.3);border-radius:8px;padding:10px 14px;font-size:.85rem;color:#e0e7ff;margin-top:10px}
+.worlds-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:16px}
+.world-card{background:rgba(2,6,23,.6);border:1px solid var(--glass-border);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px;transition:border-color .2s}
+.world-card:hover{border-color:rgba(99,102,241,.5)}
+.world-card-header{display:flex;justify-content:space-between;align-items:flex-start}
+.world-card-header strong{font-size:1.15rem;color:#fff;direction:ltr;text-align:left}
+.world-env-tag{font-size:.72rem;padding:3px 8px;border-radius:6px;background:rgba(255,255,255,.08);color:#94a3b8;font-weight:600}
+.world-combat-status{display:flex;align-items:center;gap:8px}
+.combat-tag{font-size:.78rem;font-weight:600;padding:4px 10px;border-radius:8px;display:inline-flex;align-items:center;gap:4px}
+.combat-tag-18{background:rgba(244,63,94,.18);color:#fb7185;border:1px solid rgba(244,63,94,.35)}
+.combat-tag-121{background:rgba(56,189,248,.18);color:#38bdf8;border:1px solid rgba(56,189,248,.35)}
+.combat-tag-26{background:rgba(168,85,247,.18);color:#c084fc;border:1px solid rgba(168,85,247,.35)}
+.world-card-controls{display:flex;flex-direction:column;gap:8px;margin-top:auto}
+.world-card-controls select{font-size:.85rem;padding:8px 10px}
+.world-card-btns{display:flex;gap:8px}
+.world-card-btns button{flex:1;font-size:.8rem;padding:7px 10px}
+
+/* Bot Panel in Sidebar */
+.bot-panel{background:rgba(2,6,23,.5);border:1px solid var(--glass-border);border-radius:12px;padding:12px;margin-top:14px}
+.bot-panel h3{font-size:.92rem;margin-bottom:8px;color:#f8fafc}
+.bot-btns-row{display:flex;gap:6px;width:100%;margin-bottom:6px}
+.bot-btns-row button{flex:1;min-width:0!important;padding:8px 4px!important;font-size:.8rem!important}
+.bot-chat-row{display:flex;gap:6px;align-items:center;width:100%}
+.bot-chat-row input{flex:1;min-width:0}
+.bot-chat-row button{width:auto!important;min-width:55px!important;padding:8px 10px!important}
+
+/* Plugins & Aternos Store Styling */
+.plugin-source-select-wrap{display:flex;align-items:center;flex-shrink:0}
+.aternos-badge{padding:8px 16px;font-size:.85rem;font-weight:700;border-radius:20px;background:rgba(34,197,94,.16);border:1px solid rgba(34,197,94,.4);color:#4ade80;display:inline-flex;align-items:center;gap:6px;box-shadow:0 2px 10px rgba(34,197,94,.15)}
+.plugin-quick-tags{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px;padding:10px 14px;background:rgba(2,6,23,.5);border:1px solid rgba(255,255,255,.06);border-radius:10px}
+.quick-tags-label{font-size:.82rem;color:var(--text-muted);font-weight:600;margin-left:4px}
+.quick-tag-btn{padding:5px 12px;border-radius:20px;font-size:.78rem;background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.25);color:#7dd3fc;cursor:pointer;transition:all .18s;font-family:inherit}
+.quick-tag-btn:hover{background:rgba(56,189,248,.2);border-color:#38bdf8;transform:translateY(-1px);color:#fff}
+.quick-tag-btn:active{transform:translateY(0)}
+.plugin-manual-box{margin-top:16px;padding-top:14px;border-top:1px dashed rgba(255,255,255,.1)}
+.manual-box-label{font-size:.8rem;color:var(--text-muted);display:block;margin-bottom:8px}
+
+.plugin-results{display:flex;flex-direction:column;gap:10px;margin-bottom:14px;max-height:480px;overflow-y:auto;padding-left:4px}
+.plugin-card{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--glass-border);border-radius:12px;background:rgba(2,6,23,.6);transition:all .2s;min-height:76px}
+.plugin-card:hover{border-color:rgba(99,102,241,.4);background:rgba(15,23,42,.7)}
+.plugin-card-main{display:flex;flex-direction:column;gap:6px;flex:1;min-width:0;text-align:right}
+.plugin-card-header{display:flex;align-items:center;gap:12px}
+.plugin-card-icon{width:40px;height:40px;border-radius:8px;object-fit:cover;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);flex-shrink:0}
+.plugin-card-icon-fallback{width:40px;height:40px;border-radius:8px;background:linear-gradient(135deg,rgba(99,102,241,.2),rgba(56,189,248,.2));border:1px solid rgba(99,102,241,.3);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.plugin-card-heading{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.plugin-card-title-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.plugin-title{font-size:.98rem;font-weight:700;color:#f8fafc;direction:ltr;text-align:left}
+.plugin-card-desc{font-size:.82rem;color:#94a3b8;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr;text-align:right}
+.plugin-card-meta{display:flex;align-items:center;gap:10px;font-size:.76rem;color:var(--text-muted);flex-wrap:wrap}
+.plugin-author{color:#94a3b8}
+
+.plugin-source-badge{font-size:.72rem;padding:2px 8px;border-radius:6px;font-weight:600;display:inline-flex;align-items:center;gap:4px}
+.source-aternos{background:rgba(34,197,94,.15);color:#4ade80;border:1px solid rgba(34,197,94,.3)}
+.source-modrinth{background:rgba(14,165,233,.15);color:#38bdf8;border:1px solid rgba(14,165,233,.3)}
+.plugin-badge-stat{display:inline-flex;align-items:center;gap:3px;color:#cbd5e1}
+
+.plugin-card-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.plugin-btn-install{background:linear-gradient(135deg,#4f46e5,#6366f1);color:#fff;border:none;padding:8px 16px;border-radius:8px;font-weight:600;font-size:.85rem;cursor:pointer;transition:all .18s;font-family:inherit;white-space:nowrap}
+.plugin-btn-install:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 4px 14px rgba(99,102,241,.4)}
+.plugin-btn-install:disabled{opacity:.55;cursor:not-allowed}
+.plugin-btn-installed{background:rgba(34,197,94,.2)!important;color:#4ade80!important;border:1px solid rgba(34,197,94,.4)!important}
+.plugin-btn-link{font-size:.76rem;color:#94a3b8;text-decoration:none;padding:7px 10px;border-radius:6px;border:1px solid rgba(255,255,255,.08);transition:all .18s;white-space:nowrap}
+.plugin-btn-link:hover{color:#fff;border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.04)}
+
+

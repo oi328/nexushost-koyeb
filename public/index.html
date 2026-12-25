@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusHost | Mini Codespaces</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+    <div class="background-effects">
+        <div class="glow-orb red-orb"></div>
+        <div class="glow-orb blue-orb"></div>
+    </div>
+
+    <main id="auth-screen" class="screen active">
+        <div class="glass-card auth-card">
+            <h1 class="logo-title">Nexus<span>Host</span></h1>
+            <p class="subtitle">سجّل الدخول برمز التحقق عبر الإيميل للوصول إلى بيئاتك وخوادمك</p>
+
+            <!-- الخطوة الأولى: إدخال البريد الإلكتروني -->
+            <form id="email-step-form" class="auth-step">
+                <div class="input-group">
+                    <label for="auth-email-input">البريد الإلكتروني</label>
+                    <input id="auth-email-input" type="email" placeholder="name@example.com" required dir="ltr">
+                </div>
+                <button id="send-otp-btn" type="submit" class="btn-primary" style="width:100%;margin-top:10px;">
+                    <span class="btn-text">إرسال كود التحقق ✉️</span>
+                    <span class="loader hidden"></span>
+                </button>
+            </form>
+
+            <!-- الخطوة الثانية: إدخال كود التحقق 6 أرقام -->
+            <form id="otp-step-form" class="auth-step hidden">
+                <p class="otp-sent-info">تم إرسال كود التحقق المكون من 6 أرقام إلى:<br><strong id="otp-target-email"></strong></p>
+                <div class="input-group">
+                    <label for="auth-otp-input">رمز التحقق المكون من 6 أرقام</label>
+                    <input id="auth-otp-input" type="text" placeholder="● ● ● ● ● ●" maxlength="6" pattern="[0-9]{6}" required dir="ltr" class="otp-input" autocomplete="one-time-code">
+                </div>
+                <div id="dev-otp-banner" class="dev-otp-banner hidden"></div>
+                <button id="verify-otp-btn" type="submit" class="btn-primary" style="width:100%;margin-top:10px;">
+                    <span class="btn-text">تأكيد الرمز والدخول ✓</span>
+                    <span class="loader hidden"></span>
+                </button>
+                <div class="otp-actions-row">
+                    <button id="resend-otp-btn" type="button" class="btn-ghost" style="font-size:0.85rem;padding:8px 12px;width:auto;">🔄 إعادة إرسال</button>
+                    <button id="change-email-btn" type="button" class="btn-ghost" style="font-size:0.85rem;padding:8px 12px;width:auto;">✏️ تغيير الإيميل</button>
+                </div>
+            </form>
+
+            <p id="auth-status-message" class="status-msg" style="margin-top:12px;text-align:center;"></p>
+
+            <div class="auth-divider"><span>أو</span></div>
+
+            <div id="google-signin" class="google-signin" style="display:none;"></div>
+            <button id="clear-storage-btn" type="button" class="btn-secondary clear-storage-btn" style="margin-top:14px;">مسح بيانات الدخول المحلية</button>
+        </div>
+    </main>
+
+    <main id="dashboard-screen" class="screen hidden">
+        <header>
+            <h2 class="logo-title">Nexus<span>Host</span> Dashboard</h2>
+            <div class="user-profile">
+                <span id="welcome-user">مرحباً بك</span>
+                <div class="avatar"></div>
+                <button id="logout-btn" type="button" class="logout-btn">تسجيل الخروج</button>
+            </div>
+        </header>
+
+        <section class="dashboard-content">
+            <div class="glass-card create-section">
+                <h3>بيئات التطوير (Codespaces)</h3>
+                <p>قم بإنشاء بيئة VS Code جديدة أو اختيار إحدى البيئات المحفوظة.</p>
+
+                <div class="name-group">
+                    <label for="codespace-name">اسم Codespace</label>
+                    <input id="codespace-name" type="text" placeholder="اكتب اسم Codespace" maxlength="50">
+                </div>
+
+                <div class="name-group">
+                    <label for="codespace-port">المنفذ الأساسي (Port اختياري)</label>
+                    <input id="codespace-port" type="number" placeholder="مثال: 8300 (تلقائي إن تُرك فارغاً)" min="1024" max="63500">
+                </div>
+
+                <div id="admin-resources" class="admin-resources">
+                    <p class="admin-label">إعدادات الموارد (RAM حتى 50 GB / CPU حتى 9 Cores)</p>
+                    <div class="resource-grid">
+                        <div class="name-group">
+                            <label for="memory-limit">الذاكرة RAM</label>
+                            <select id="memory-limit">
+                                <option value="1g">1 GB</option>
+                                <option value="2g">2 GB</option>
+                                <option value="4g" selected>4 GB</option>
+                                <option value="8g">8 GB</option>
+                                <option value="16g">16 GB</option>
+                                <option value="24g">24 GB</option>
+                                <option value="30g">30 GB</option>
+                                <option value="32g">32 GB</option>
+                                <option value="40g">40 GB</option>
+                                <option value="50g">50 GB</option>
+                            </select>
+                        </div>
+                        <div class="name-group">
+                            <label for="cpu-limit">المعالج CPU</label>
+                            <select id="cpu-limit">
+                                <option value="1">1 Core</option>
+                                <option value="2" selected>2 Cores</option>
+                                <option value="3">3 Cores</option>
+                                <option value="4">4 Cores</option>
+                                <option value="5">5 Cores</option>
+                                <option value="6">6 Cores</option>
+                                <option value="7">7 Cores</option>
+                                <option value="8">8 Cores</option>
+                                <option value="9">9 Cores</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="create-codespace-btn" class="btn-primary create-btn">
+                    <span class="btn-text">إنشاء Codespace جديد</span>
+                    <span class="loader hidden"></span>
+                </button>
+
+                <div class="toolbar">
+                    <div class="stats-bar">
+                        <div class="stat-pill">
+                            <span>إجمالي البيئات</span>
+                            <strong id="stats-total">0</strong>
+                        </div>
+                        <div class="stat-pill success-pill">
+                            <span>جاهزة</span>
+                            <strong id="stats-ready">0</strong>
+                        </div>
+                        <div class="stat-pill warning-pill">
+                            <span>قيد التشغيل</span>
+                            <strong id="stats-running">0</strong>
+                        </div>
+                    </div>
+                    <div class="quick-actions">
+                        <button id="refresh-codespaces-btn" class="btn-ghost" type="button">تحديث</button>
+                        <button id="copy-selected-url-btn" class="btn-ghost" type="button">نسخ الرابط</button>
+                    </div>
+                </div>
+
+                <div id="codespace-selector" class="codespace-selector hidden">
+                    <label for="codespace-select">اختر Codespace موجود</label>
+                    <select id="codespace-select"></select>
+                    <button id="open-selected-btn" class="btn-secondary small-btn" type="button">فتح Codespace المختار</button>
+                    <button id="delete-selected-btn" class="delete-btn" type="button">حذف Codespace المختار</button>
+                </div>
+
+                <div id="codespace-list" class="codespace-list"></div>
+
+                <p id="status-message" class="status-msg"></p>
+            </div>
+
+            <div id="instance-view" class="glass-card instance-section hidden">
+                <div class="success-header">
+                    <div class="success-icon">✓</div>
+                    <h3>تم إنشاء السيرفر بنجاح!</h3>
+                </div>
+
+                <div class="details-grid">
+                    <div class="detail-box">
+                        <span class="label">اسم Codespace</span>
+                        <span class="value" id="val-name">...</span>
+                    </div>
+                    <div class="detail-box">
+                        <span class="label">IP Address (IPv4)</span>
+                        <span class="value" id="val-ip">...</span>
+                    </div>
+                    <div class="detail-box wide-box">
+                        <span class="label">Subdomain (IPv4 / A Record)</span>
+                        <span class="value highlight" id="val-subdomain">...</span>
+                    </div>
+                    <div class="detail-box wide-box">
+                        <span class="label">Resources</span>
+                        <span class="value" id="val-resources">2 GB RAM / 1 Core</span>
+                    </div>
+                </div>
+
+                <p class="notice">السيرفر الخاص بك يحتوي على <strong>VS Code Chrome</strong> وتيرمنال حقيقي يدعم التحميل.</p>
+
+                <a id="val-url" href="#" target="_blank" class="btn-secondary">فتح VS Code في نافذة جديدة 🚀</a>
+            </div>
+
+            <div class="glass-card minecraft-section">
+                <h3>خادم Minecraft</h3>
+                <p>أنشئ خادم Paper/Purpur من 1.21+، حمل البلوجينات، وحرر ملفات السيرفر من داخل لوحة التحكم.</p>
+                <a class="btn-primary minecraft-page-link" href="/minecraft.html">فتح لوحة Minecraft المستقلة</a>
+
+                <div class="minecraft-grid">
+                    <div class="name-group">
+                        <label for="minecraft-name">اسم السيرفر</label>
+                        <input id="minecraft-name" type="text" placeholder="مثال: Nexus Survival" maxlength="30">
+                    </div>
+                    <div class="name-group">
+                        <label for="minecraft-subdomain">Subdomain السيرفر (تلقائي إن ترك فارغاً)</label>
+                        <input id="minecraft-subdomain" type="text" placeholder="مثال: survival أو pvp" maxlength="24">
+                    </div>
+                    <div class="name-group">
+                        <label for="minecraft-port">منفذ السيرفر (Port)</label>
+                        <input id="minecraft-port" type="number" placeholder="مثال: 25565 أو أي بورت (تلقائي إن تُرك فارغاً)" min="1" max="65535">
+                    </div>
+                    <div class="name-group">
+                        <label for="minecraft-version">إصدار Minecraft</label>
+                        <select id="minecraft-version">
+                            <option value="26.2" selected>26.2 (الأحدث - Chaos Cubed)</option>
+                            <option value="26.1">26.1</option>
+                            <option value="1.26.2">1.26.2 (26.2)</option>
+                            <option value="1.21.5">1.21.5</option>
+                            <option value="1.21.4">1.21.4 (LTS)</option>
+                            <option value="1.21.3">1.21.3</option>
+                            <option value="1.21.2">1.21.2</option>
+                            <option value="1.21.1">1.21.1</option>
+                            <option value="1.21">1.21</option>
+                            <option value="1.20.6">1.20.6</option>
+                            <option value="1.20.4">1.20.4</option>
+                            <option value="1.20.2">1.20.2</option>
+                            <option value="1.20.1">1.20.1</option>
+                            <option value="1.20">1.20</option>
+                            <option value="1.19.4">1.19.4</option>
+                            <option value="1.19.2">1.19.2</option>
+                            <option value="1.19">1.19</option>
+                            <option value="1.18.2">1.18.2</option>
+                            <option value="1.18.1">1.18.1</option>
+                            <option value="1.17.1">1.17.1</option>
+                            <option value="1.16.5">1.16.5</option>
+                            <option value="1.16.4">1.16.4</option>
+                            <option value="1.15.2">1.15.2</option>
+                            <option value="1.14.4">1.14.4</option>
+                            <option value="1.13.2">1.13.2</option>
+                            <option value="1.12.2">1.12.2 (Forge)</option>
+                            <option value="1.11.2">1.11.2</option>
+                            <option value="1.10.2">1.10.2</option>
+                            <option value="1.9.4">1.9.4</option>
+                            <option value="1.8.9">1.8.9</option>
+                            <option value="1.8.8">1.8.8 (PvP)</option>
+                        </select>
+                    </div>
+                    <div class="name-group">
+                        <label for="minecraft-software">البرنامج الأساسي</label>
+                        <select id="minecraft-software">
+                            <option value="paper">Paper</option>
+                            <option value="purpur">Purpur</option>
+                        </select>
+                    </div>
+                    <div class="name-group">
+                        <label for="minecraft-ram">RAM</label>
+                        <select id="minecraft-ram">
+                            <option value="512m">512 MB</option>
+                            <option value="1g">1 GB</option>
+                            <option value="2g">2 GB</option>
+                            <option value="4g" selected>4 GB</option>
+                            <option value="6g">6 GB</option>
+                            <option value="8g">8 GB</option>
+                            <option value="12g">12 GB</option>
+                            <option value="16g">16 GB</option>
+                            <option value="20g">20 GB</option>
+                            <option value="24g">24 GB</option>
+                            <option value="30g">30 GB</option>
+                            <option value="32g">32 GB</option>
+                            <option value="40g">40 GB</option>
+                            <option value="50g">50 GB</option>
+                        </select>
+                    </div>
+                    <div class="name-group">
+                        <label for="minecraft-cpu">CPU</label>
+                        <select id="minecraft-cpu">
+                            <option value="0.5">0.5 Core</option>
+                            <option value="1">1 Core</option>
+                            <option value="2" selected>2 Cores</option>
+                            <option value="3">3 Cores</option>
+                            <option value="4">4 Cores</option>
+                            <option value="5">5 Cores</option>
+                            <option value="6">6 Cores</option>
+                            <option value="7">7 Cores</option>
+                            <option value="8">8 Cores</option>
+                            <option value="9">9 Cores</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button id="create-minecraft-btn" class="btn-primary" type="button">إنشاء خادم Minecraft</button>
+
+                <div class="codespace-selector">
+                    <label for="minecraft-select">اختر خادم Minecraft موجود</label>
+                    <select id="minecraft-select"></select>
+                    <div class="mc-actions-row">
+                        <button id="start-minecraft-btn" class="btn-secondary small-btn" type="button">تشغيل</button>
+                        <button id="stop-minecraft-btn" class="btn-secondary small-btn" type="button">إيقاف</button>
+                        <button id="restart-minecraft-btn" class="btn-secondary small-btn" type="button">إعادة التشغيل</button>
+                        <button id="delete-minecraft-btn" class="delete-btn" type="button">حذف الخادم</button>
+                    </div>
+                </div>
+
+                <div class="mc-console-panel">
+                    <label>سجل التشغيل</label>
+                    <textarea id="minecraft-log" readonly></textarea>
+                    <div class="mc-command-row">
+                        <input id="minecraft-command" type="text" placeholder="أرسل أمر إلى السيرفر">
+                        <button id="send-minecraft-command-btn" class="btn-secondary small-btn" type="button">إرسال</button>
+                    </div>
+                </div>
+
+                <div class="mc-editor-panel">
+                    <label for="minecraft-file-list">ملفات السيرفر</label>
+                    <select id="minecraft-file-list"></select>
+                    <textarea id="minecraft-file-content" placeholder="محتوى الملف ..."></textarea>
+                    <div class="mc-actions-row">
+                        <button id="load-minecraft-file-btn" class="btn-secondary small-btn" type="button">تحميل الملف</button>
+                        <button id="save-minecraft-file-btn" class="btn-primary small-btn" type="button">حفظ التعديلات</button>
+                    </div>
+                </div>
+
+                <div class="plugin-panel">
+                    <label>إدارة البلوجينات</label>
+                    <input id="minecraft-plugin-file" type="file" accept=".jar">
+                    <button id="upload-minecraft-plugin-btn" class="btn-secondary small-btn" type="button">رفع البلوجين</button>
+                    <div class="mc-command-row">
+                        <input id="minecraft-plugin-url" type="url" placeholder="رابط البلوجين (jar)">
+                        <button id="install-minecraft-plugin-btn" class="btn-secondary small-btn" type="button">تحميل</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

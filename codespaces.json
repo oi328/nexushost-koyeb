@@ -1,0 +1,41 @@
+{
+  "adamitm960@gmail.com": [
+    {
+      "id": "1789233475621",
+      "name": "Codespace 12/09/2026",
+      "port": 8300,
+      "containerName": "codespace-1789233475621",
+      "subdomain": "cs-8300.localhost",
+      "url": "http://cs-8300.localho.st:8300",
+      "appUrl": "http://app-8300.localhost:3030",
+      "minecraftIp": "mc-8300.nexushost.app:10300",
+      "ip": "192.168.1.140",
+      "resources": {
+        "memory": "16g",
+        "cpus": "8"
+      },
+      "createdAt": "2026-09-12T17:17:55.621Z",
+      "status": "ready",
+      "containerId": "84920148549b0724f60a4fd444c2acadd1bbad932925f752f54c12890af8984e"
+    },
+    {
+      "id": "1791049884859",
+      "name": "Codespace 03/10/2026",
+      "port": 8301,
+      "containerName": "codespace-1791049884859",
+      "subdomain": "cs-8301.localhost",
+      "url": "http://cs-8301.localho.st:8301",
+      "appUrl": "http://app-8301.localhost:3030",
+      "minecraftIp": "mc-8301.nexushost.app:10301",
+      "ip": "192.168.1.141",
+      "resources": {
+        "memory": "16g",
+        "cpus": "8"
+      },
+      "createdAt": "2026-10-03T17:51:24.859Z",
+      "status": "ready",
+      "containerId": "cecc797f5ece966296f29f74cd92ae968c6007aec5b69e077401fc8d0a9dce78"
+    }
+  ],
+  "feature-test@example.com": []
+}
